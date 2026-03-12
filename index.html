@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bima Pet Picks - Honest Pet Product Reviews</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #1e4b8c, #2a6eb0);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .about {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            border: 1px solid #e9eef2;
+        }
+        .about h2 {
+            color: #1e4b8c;
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        .about-text p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            color: #334155;
+        }
+        .stats {
+            flex: 1;
+            background: #f0f7ff;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .stats div {
+            margin: 1.5rem 0;
+        }
+        .stats .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e4b8c;
+            line-height: 1.2;
+        }
+        .stats .label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #475569;
+        }
+        .categories {
+            margin: 4rem 0;
+        }
+        .categories h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            color: #0f172a;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eef2f6;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px rgba(30,75,140,0.08);
+        }
+        .card-img {
+            height: 200px;
+            background: linear-gradient(145deg, #d9e6f2, #c2d6e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .card-content {
+            padding: 1.8rem;
+        }
+        .card h3 {
+            color: #1e4b8c;
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .card p {
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #1e4b8c;
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: #123a6b;
+        }
+        .reviews {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin: 4rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid #edf2f7;
+        }
+        .reviews h2 {
+            color: #1e4b8c;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        .review-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.8rem 0;
+        }
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        .review-item h3 {
+            color: #0f3b7a;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .review-meta {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .read-more {
+            color: #1e4b8c;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.8rem;
+        }
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        .newsletter {
+            background: linear-gradient(135deg, #e8f0fe, #d6e5fa);
+            padding: 4rem 2rem;
+            border-radius: 32px;
+            text-align: center;
+            margin: 4rem 0;
+        }
+        .newsletter h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        .newsletter p {
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            color: #334155;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .newsletter-form input:focus {
+            border-color: #1e4b8c;
+            box-shadow: 0 0 0 3px rgba(30,75,140,0.1);
+        }
+        .disclaimer {
+            background: #f1f5f9;
+            padding: 1.2rem 1.8rem;
+            border-radius: 16px;
+            margin: 3rem 0;
+            font-size: 0.95rem;
+            color: #475569;
+            border-left: 4px solid #1e4b8c;
+        }
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 4rem;
+        }
+        .footer a {
+            color: #b9c9e0;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .about-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🐾 Bima Pet Picks</h1>
+    <p>Honest Reviews & Recommendations for Your Furry Family Members</p>
+</header>
+
+<div class="container">
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <h2>Hi, I'm Bima 👋</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm a <strong>dedicated pet parent</strong> with over 8 years of experience caring for cats and dogs. What started as a personal journey with my two cats (Milo & Coco) and my dog (Brownie) has grown into a passion for helping other pet owners make informed choices.</p>
+                <p>This website is my honest space to share <strong>in-depth reviews, comparisons, and recommendations</strong> for pet products that truly deliver. I personally test every product I review, research ingredients, and consult with veterinarians to ensure the information I share is accurate and trustworthy.</p>
+                <p>I believe our pets deserve the best — not just any product off the shelf. Whether you're looking for nutritious food, durable toys, or effective grooming tools, I'm here to help you find what's truly worth your money.</p>
+            </div>
+            <div class="stats">
+                <div>
+                    <div class="number">8+</div>
+                    <div class="label">Years Experience</div>
+                </div>
+                <div>
+                    <div class="number">75+</div>
+                    <div class="label">Products Reviewed</div>
+                </div>
+                <div>
+                    <div class="number">3.2K</div>
+                    <div class="label">Monthly Readers</div>
+                </div>
+                <div>
+                    <div class="number">450+</div>
+                    <div class="label">Newsletter Subscribers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+        <h2>📋 Popular Categories</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-img">🍗</div>
+                <div class="card-content">
+                    <h3>Food & Treats</h3>
+                    <p>Dry food, wet food, freeze-dried raw, and healthy treats with clean ingredients.</p>
+                    <a href="#" class="btn">Browse Reviews →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">🧸</div>
+                <div class="card-content">
+                    <h3>Toys & Accessories</h3>
+                    <p>Interactive toys, durable chew toys, beds, collars, and travel gear.</p>
+                    <a href="#" class="btn">Browse Reviews →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">🧴</div>
+                <div class="card-content">
+                    <h3>Grooming & Health</h3>
+                    <p>Shampoos, brushes, dental care, supplements, and first-aid essentials.</p>
+                    <a href="#" class="btn">Browse Reviews →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img">🏠</div>
+                <div class="card-content">
+                    <h3>Litter & Training</h3>
+                    <p>Cat litter, training pads, odor control, and potty training solutions.</p>
+                    <a href="#" class="btn">Browse Reviews →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST REVIEWS -->
+    <section class="reviews">
+        <h2>📝 Latest Reviews & Articles</h2>
+        
+        <div class="review-item">
+            <h3>🐕 Review: Wellness CORE Grain-Free Dry Dog Food</h3>
+            <div class="review-meta">Published: March 12, 2026 | Category: Dog Food</div>
+            <p>After feeding this to my Golden Retriever for 4 weeks, I've noticed significant improvements in coat shine and energy levels. With 34% protein and probiotics for digestion, this is a solid choice for active dogs. I'll break down the ingredients, price per pound, and compare it with 3 other popular brands...</p>
+            <a href="#" class="read-more">Read full review →</a>
+        </div>
+
+        <div class="review-item">
+            <h3>🐈 Review: Dr. Elsey's Ultra Cat Litter</h3>
+            <div class="review-meta">Published: March 5, 2026 | Category: Cat Litter</div>
+            <p>If you're tired of dusty litters that don't control odor, this might be the one. I tested it with 3 cats over 2 weeks. Key findings: 99.9% dust-free, clumps instantly, and lasts longer than average. The only downside? It's a bit heavier to carry. Here's how it compares to other premium litters...</p>
+            <a href="#" class="read-more">Read full review →</a>
+        </div>
+
+        <div class="review-item">
+            <h3>🐾 Best Dog Grooming Gloves: 5 Brands Compared</h3>
+            <div class="review-meta">Published: February 24, 2026 | Category: Grooming</div>
+            <p>Shedding season is here! I tested 5 popular grooming gloves to find which one removes the most loose fur, which is most comfortable, and which offers the best value. Spoiler: the winner removes 80% more fur than a standard brush...</p>
+            <a href="#" class="read-more">Read full review →</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="#" class="btn">View All Articles (25+)</a>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter">
+        <h2>📧 Get Pet Product Updates</h2>
+        <p>Join my newsletter for honest reviews, buying guides, and exclusive tips for your pets.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit" class="btn">Subscribe</button>
+        </form>
+        <p style="font-size: 0.9rem; margin-top: 1rem; color: #475569;">No spam. Unsubscribe anytime.</p>
+    </div>
+
+    <!-- IMPORTANT DISCLAIMER -->
+    <div class="disclaimer">
+        <strong>🔗 Affiliate Disclosure:</strong> Some links on this site are affiliate links. This means if you click on a link and make a purchase, I may earn a small commission at no additional cost to you. I only recommend products I have personally tested and genuinely believe in. Your support helps keep this website running. Thank you!
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 Bima Pet Picks. All content is original and based on personal experience.</p>
+    <p style="margin-top: 1rem;">
+        📧 <a href="mailto:sakatarabima@gmail.com">sakatarabima@gmail.com</a> | 
+        📱 <a href="#">Instagram</a> | 
+        🎥 <a href="#">TikTok</a> | 
+        📌 <a href="#">Pinterest</a>
+    </p>
+    <p style="margin-top: 1.5rem; font-size: 0.85rem;">
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">Contact</a>
+    </p>
+</footer>
+
+</body>
+</html>
